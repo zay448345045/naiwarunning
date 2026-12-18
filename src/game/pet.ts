@@ -4,6 +4,8 @@
  * 雪碧图生成脚本：scripts/build_pet_sprites.py
  */
 
+import { withBasePath } from '@/lib/base-path';
+
 export type PetMood = 'idle' | 'smile' | 'laugh' | 'cry';
 
 export interface PetFormDef {
@@ -16,7 +18,7 @@ export interface PetFormDef {
 }
 
 export const PET = {
-  atlas: '/assets/pet/naiwa-pet-atlas.webp',
+  atlas: withBasePath('/assets/pet/naiwa-pet-atlas.webp'),
   /** 单元格尺寸（雪碧图已半分辨率化） */
   frameW: 259,
   frameH: 359,
@@ -34,7 +36,10 @@ export const PET = {
   /** 身体内容碰撞盒（占帧比例，来自原版 idle_01 bbox 94,30,329,657 / 518×718），
    *  拖拽甩飞的边缘反弹以此为准，避免窗口留白先行触壁 */
   body: { l: 94 / 518, t: 30 / 718, r: (518 - 423) / 518, b: (718 - 687) / 718 },
-  sounds: { smile: '/assets/pet/smile.mp3', laugh: '/assets/pet/laugh.mp3' },
+  sounds: {
+    smile: withBasePath('/assets/pet/smile.mp3'),
+    laugh: withBasePath('/assets/pet/laugh.mp3'),
+  },
 } as const;
 
 /* ---------- 雪碧图加载（模块级单例缓存） ---------- */

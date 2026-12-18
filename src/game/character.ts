@@ -1,6 +1,7 @@
 /* 角色系统：直接加载原版 v6.4.0 的蒙皮网格资产（奶蛙/公牛/小狗）与 72 套服装。
    数据结构与运行时解码流程与原版 characters.js 完全同构。 */
 import * as THREE from 'three';
+import { withBasePath } from '@/lib/base-path';
 import { texture, type TextureKind } from './art';
 
 /* ---------- 原版 manifest 类型 ---------- */
@@ -86,7 +87,7 @@ export const outfitSurface = { value: 0 };
 
 /* ---------- 资产加载 ---------- */
 
-const ASSET_BASE = '/assets';
+const ASSET_BASE = withBasePath('/assets');
 const FIELD_KEYS: (keyof MeshDef)[] = ['positions', 'normals', 'colors', 'uvs', 'skinWeights', 'skinIndices', 'indices', 'bodyCoverage'];
 
 function decodeMesh(mesh: MeshDef, buffer: ArrayBuffer): DecodedMesh {

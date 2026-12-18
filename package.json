@@ -5,7 +5,7 @@
   "description": "奶蛙快跑 · 阳光漫游 —— 3D 三车道无尽跑酷复刻版（Next.js + Three.js）",
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
-    "build": "next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
+    "build": "next build",
     "start": "NODE_ENV=production bun .next/standalone/server.js 2>&1 | tee server.log",
     "lint": "eslint ."
   },
